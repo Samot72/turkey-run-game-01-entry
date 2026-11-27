@@ -136,7 +136,7 @@ export function createWorld(random, seed) {
     if (spec.falls) {
       // A knife drops from the sky just ahead of the turkey, telegraphed by
       // its shadow on the ground: dodge by keeping moving, not by stopping.
-      obstacle.x = TURKEY.x + random.range(120, 320);
+      obstacle.x = TURKEY.x + random.range(260, 480);
       obstacle.y = -spec.h;
       obstacle.vy = 0;
     }
@@ -183,10 +183,15 @@ export function createWorld(random, seed) {
     const input = { jump: false, slide: false, faster: false, slower: false };
     for (const o of state.obstacles) {
       const near = o.x - (TURKEY.x + TURKEY.width);
-      if (near > 0 && near < 190 && (o.kind === 'fence' || o.kind === 'bale' || o.kind === 'oven' || o.kind === 'haystack')) {
+      if (o.kind === 'knife' && !o.landed && near > 0 && near < 420) {
+        // A knife is falling ahead: ease off so it lands in front of the
+        // turkey instead of on it, then jump it once it has landed.
+        input.slower = true;
+      }
+      if (near > 0 && near < 300 && (o.kind === 'fence' || o.kind === 'bale' || o.kind === 'oven' || o.kind === 'haystack' || (o.kind === 'knife' && o.landed))) {
         input.jump = true;
       }
-      if (o.kind === 'beam' && near > 0 && near < 200) input.slide = true;
+      if (o.kind === 'beam' && near > 0 && near < 260) input.slide = true;
     }
     return input;
   }

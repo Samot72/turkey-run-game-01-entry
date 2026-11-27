@@ -6,9 +6,9 @@ import { STEP } from './config.js';
 import { EVENT_CAUGHT, EVENT_ESCAPED } from './world.js';
 import { SCREEN_OVER, SCREEN_PLAY, SCREEN_TITLE } from './render.js';
 
-const TITLE_SECONDS = 5;
-const RUN_SECONDS = 13;
-const DANGER_SECONDS = 30;
+const TITLE_SECONDS = 1.2;
+const RUN_SECONDS = 4;
+const DANGER_SECONDS = 12;
 
 /**
  * Set `world` to the named scene and return the screen to draw over it and
@@ -29,6 +29,8 @@ export function stageShot(name, world) {
       // turkey's neck, deep in the kitchen stage.
       world.state.lives = 1;
       world.state.farmerGap = 6;
+      world.state.over = null;
+      world.state.flash = 0;
       if (world.state.distance < 1000) world.state.distance = 1050;
       world.state.stage = 2;
       return { screen: SCREEN_PLAY, best: 0 };
@@ -46,6 +48,10 @@ export function stageShot(name, world) {
     }
     return { screen: SCREEN_OVER, best: Math.floor(world.state.score) };
   }
+  // Title: a short ghost run in the bright farmyard, before anything spawns,
+  // so the menu sits over a clean scene and the farmer stays off-screen.
+  world.state.spawnTimer = 3;
+  world.state.coinTimer = 3;
   for (let i = 0; i < TITLE_SECONDS / STEP; i += 1) {
     world.step(STEP, { jump: false, slide: false, faster: false, slower: false }, true);
   }

@@ -288,8 +288,8 @@ export function createRenderer(canvas) {
     ctx.arc(8, -132, 3, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
-    if (gap < 12) {
-      text('HE IS RIGHT BEHIND YOU!', 640, 150, 30, PALETTE.danger, 'center', 900, '#2b1a12');
+    if (gap < 12 && !state.over) {
+      text('HE IS RIGHT BEHIND YOU!', 640, 200, 30, PALETTE.danger, 'center', 900, '#2b1a12');
     }
   }
 
